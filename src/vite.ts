@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-import { createLogger } from 'vite';
+import { createLogger, PluginOption } from 'vite';
 
 import { convertToKeyType, saveKeyTypeToFile } from './plugin/key-type';
 import parser from './plugin/parser';
@@ -15,7 +15,7 @@ interface ConfigInterface {
 /**
  *
  */
-export default function i18n(config?: ConfigInterface) {
+export default function i18n(config?: ConfigInterface): PluginOption {
   const langDirname = config?.langDirname ? config.langDirname : 'lang';
 
   const logger = createLogger('info', { prefix: '[laravel-react-i18n]' });
