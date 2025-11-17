@@ -1,9 +1,9 @@
 {
-  "name": "laravel-react-i18n",
-  "version": "2.0.5",
+  "name": "laravel-react-internationalization",
+  "version": "3.0.0",
   "author": {
-    "name": "Eugene Meles",
-    "email": "xmelesx@gmail.com"
+    "name": "Jens van de Wiel",
+    "email": "jens.vdwiel@gmail.com"
   },
   "keywords": [
     "vite-plugin",
@@ -14,10 +14,9 @@
     "inertiajs"
   ],
   "engines": {
-    "npm": ">=9.0.0",
-    "node": ">=16.0.0"
+    "node": ">=22.0.0"
   },
-  "repository": "https://github.com/EugeneMeles/laravel-react-i18n",
+  "repository": "https://github.com/JensvandeWiel/laravel-react-internationalization",
   "license": "MIT",
   "description": "Allows to connect your `Laravel` Framework localization files with `React`.",
   "main": "dist/cjs/index.js",
@@ -48,7 +47,7 @@
     "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
-    "eslint": "^9.39.1",
+    "eslint": "^8.57.1",
     "eslint-config-airbnb-typescript": "^18.0.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
