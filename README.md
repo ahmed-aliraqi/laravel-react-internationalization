@@ -1,37 +1,41 @@
 <h1 align="center" style="border:none !important">
-    Laravel React i18n
+    Laravel React internationalization
 </h1>
 
+# :warning: This is a maintenance fork :warning:
+This repository is a maintenance fork of the original [laravel-react-i18n](https://github.com/EugeneMeles/laravel-react-i18n) package by Eugene Meles.
+Please help to maintain this package by submitting issues and pull requests. I will do my best to review and merge them in a timely manner.
+
 <p align="center">
-    <a href="https://github.com/EugeneMeles/laravel-react-i18n/actions"><img alt="GitHub Workflow Status (master)" src="https://img.shields.io/github/workflow/status/EugeneMeles/laravel-react-i18n/Tests/main"></a>
-    <a href="https://www.npmjs.com/package/laravel-react-i18n"><img alt="License" src="https://img.shields.io/npm/l/laravel-react-i18n.svg?sanitize=true"></a>
-    <a href="https://www.npmjs.com/package/laravel-react-i18n"><img alt="Version" src="https://img.shields.io/npm/v/laravel-react-i18n.svg"></a>
-    <a href="https://www.npmjs.com/package/laravel-react-i18n"><img alt="Total Downloads" src="https://img.shields.io/npm/dt/laravel-react-i18n.svg"></a>
+    <a href="https://github.com/JensvandeWiel/laravel-react-internationalization/actions"><img alt="GitHub Workflow Status (master)" src="https://img.shields.io/github/workflow/status/EugeneMeles/laravel-react-internationalization/Tests/main"></a>
+    <a href="https://www.npmjs.com/package/laravel-react-internationalization"><img alt="License" src="https://img.shields.io/npm/l/laravel-react-internationalization.svg?sanitize=true"></a>
+    <a href="https://www.npmjs.com/package/laravel-react-internationalization"><img alt="Version" src="https://img.shields.io/npm/v/laravel-react-internationalization.svg"></a>
+    <a href="https://www.npmjs.com/package/laravel-react-internationalization"><img alt="Total Downloads" src="https://img.shields.io/npm/dt/laravel-react-internationalization.svg"></a>
 </p>
 
 <p align="center">
-    <b>laravel-react-i18n</b> is a <b>React</b> plugin that allows to connect your <b>Laravel</b> Framework translation
+    <b>laravel-react-internationalization</b> is a <b>React</b> plugin that allows to connect your <b>Laravel</b> Framework translation
     files with <b>React</b>. It uses the same logic used on <a href="https://laravel.com/docs/8.x/localization">Laravel Localization</a>.
 </p>
 
 ## Demo
-[laravel-react-i18n-playground](https://github.com/EugeneMeles/laravel-react-i18n-playground)
+[laravel-react-internationalization-playground](https://github.com/EugeneMeles/laravel-react-i18n-playground)
 
 ## Requirements
 - Laravel >= 9
-- NodeJS >= 16
+- NodeJS >= 22
 - Vite
 
 ## Installation
 
 With [npm](https://www.npmjs.com):
 ```sh
-npm i laravel-react-i18n
+npm i laravel-react-internationalization
 ```
 
 or with [yarn](https://yarnpkg.com):
 ```sh
-yarn add laravel-react-i18n
+yarn add laravel-react-internationalization
 ```
 
 ## Setup
@@ -48,7 +52,7 @@ import '../css/app.css';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { LaravelReactI18nProvider } from 'laravel-react-i18n';
+import { LaravelReactI18nProvider } from 'laravel-react-internationalization';
 
 const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
 
@@ -85,7 +89,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import createServer from '@inertiajs/react/server';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import route from '../../vendor/tightenco/ziggy/dist/index.m';
-import { LaravelReactI18nProvider } from 'laravel-react-i18n';
+import { LaravelReactI18nProvider } from 'laravel-react-internationalization';
 
 const appName = 'Laravel';
 
@@ -126,7 +130,7 @@ In order to load `php` translations, you can use this `Vite` plugin.
 `vite.config.js:`
 
 ```js
-import i18n from 'laravel-react-i18n/vite'; // <-- add this
+import i18n from 'laravel-react-internationalization/vite'; // <-- add this
 
 export default defineConfig({
     plugins: [
@@ -167,7 +171,7 @@ lang/php_*.json
 ### Hook Response:
 ```tsx
 ...
-import { useLaravelReactI18n } from 'laravel-react-i18n';
+import { useLaravelReactI18n } from 'laravel-react-internationalization';
 
 export default function Component() {
     const { t, tChoice, currentLocale, setLocale, getLocales, isLocale, loading } = useLaravelReactI18n();
