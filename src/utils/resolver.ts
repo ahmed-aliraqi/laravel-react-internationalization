@@ -17,22 +17,42 @@ export default function resolver(
   const jsonLocale = isJsonLocale(locale) ? files[getJsonFile(locale)] : undefined;
   const phpLocale = isPhpLocale(locale) ? files[getPhpFile(locale)] : undefined;
 
-  const getType = (obj: string) => Object.prototype.toString.call(obj);
+  const getType = (obj: any) => Object.prototype.toString.call(obj);
+
+  const normalize = (file: any): any => {
+    const type = getType(file);
+
+    if (!file) return { default: {} };
+
+    if (type === '[object Promise]' || type === '[object Module]') {
+      return file;
+    }
+
+    if (type === '[object Function]') {
+      return file();
+    }
+
+    if (type === '[object Object]') {
+      return file.default ? file : { default: file };
+    }
+
+    return { default: {} };
+  };
 
   if (
     ['[object Promise]', '[object Module]'].includes(getType(jsonLocale)) ||
     ['[object Promise]', '[object Module]'].includes(getType(phpLocale))
   ) {
-    return [jsonLocale ? jsonLocale : { default: {} }, phpLocale ? phpLocale : { default: {} }];
+    return [normalize(jsonLocale), normalize(phpLocale)];
   }
 
   if (getType(jsonLocale) === '[object Object]' || getType(phpLocale) === '[object Object]') {
-    return [{ default: jsonLocale || {} }, { default: phpLocale || {} }];
+    return [normalize(jsonLocale), normalize(phpLocale)];
   }
 
   if (getType(jsonLocale) === '[object Function]' || getType(phpLocale) === '[object Function]') {
-    return [jsonLocale ? jsonLocale() : { default: {} }, phpLocale ? phpLocale() : { default: {} }];
+    return [normalize(jsonLocale), normalize(phpLocale)];
   }
 
-  return [{ default: {} }, { default: {} }];
+  return [normalize(jsonLocale), normalize(phpLocale)];
 }
